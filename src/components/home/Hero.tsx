@@ -1,8 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import dynamic from "next/dynamic";
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
+import SpecularButton from "@/components/bits/SpecularButton";
+
+// Client-only, split into its own chunk so it never blocks first paint.
+const HeroLoop = dynamic(() => import("./HeroLoop"), { ssr: false });
 
 const HEADLINE_STATIC = "Your business runs on";
 const CYCLING_PHRASES = [
@@ -170,6 +174,7 @@ export function Hero() {
 
   return (
     <section className="hero" ref={heroRef}>
+      <HeroLoop />
       <RevealOnScroll className="hero__content">
         <h1 className="hero__headline">
           <span
@@ -209,9 +214,22 @@ export function Hero() {
         </div>
 
         <div className={`hero__cta ${ctaVisible ? "is-visible" : "is-hidden"}`}>
-          <Link href="/work" className="cta-link font-body text-[1rem] text-[var(--cf-lime)]">
+          <SpecularButton
+            href="/work"
+            size="md"
+            radius={999}
+            tint="#F5F3EB"
+            tintOpacity={0.03}
+            blur={8}
+            textColor="#F5F3EB"
+            lineColor="#A6FF00"
+            baseColor="#2A2A2A"
+            idleIntensity={0.4}
+            proximity={240}
+            className="hero__cta-btn"
+          >
             See our work →
-          </Link>
+          </SpecularButton>
         </div>
       </RevealOnScroll>
 
