@@ -13,12 +13,12 @@ export function CustomCursor() {
 
   useEffect(() => {
     const isFinePointer = window.matchMedia("(pointer: fine)").matches;
-    if (!isFinePointer) return;
 
     const cursor = cursorRef.current;
     if (!cursor) return;
 
-    document.body.classList.add("has-custom-cursor");
+    // Only hide the native cursor where a mouse exists; touch screens still get the ring (see touch handlers).
+    if (isFinePointer) document.body.classList.add("has-custom-cursor");
 
     let x = 0;
     let y = 0;
@@ -103,14 +103,60 @@ export function CustomCursor() {
       cursor!.classList.remove("is-visible", "is-hovering");
     }
 
+    /**
+     * Touch: the ring appears under the finger while it is down, pulses on tap,
+     * and is pulled into black-hole CTAs exactly like the mouse cursor.
+     * Touch events are passive, so scrolling is never blocked.
+     */
+    let touchHide = 0;
+    function touchAt(event: TouchEvent, tap: boolean) {
+      const t = event.touches[0] ?? event.changedTouches[0];
+      if (!t) return;
+      window.clearTimeout(touchHide);
+      x = t.clientX;
+      y = t.clientY;
+      if (!visible) {
+        visible = true;
+        cursor!.classList.add("is-visible");
+      }
+      if (tap) {
+        cursor!.classList.remove("is-tap");
+        void cursor!.offsetWidth;
+        cursor!.classList.add("is-tap");
+      }
+      const target = document.elementFromPoint(x, y);
+      const isInteractive = Boolean(target?.closest?.("a, button, [data-cursor='hover']"));
+      cursor!.classList.toggle("is-hovering", isInteractive);
+      if (!frame) frame = requestAnimationFrame(render);
+    }
+    const onTouchStart = (e: TouchEvent) => touchAt(e, true);
+    const onTouchMove = (e: TouchEvent) => touchAt(e, false);
+    const onTouchEnd = () => {
+      window.clearTimeout(touchHide);
+      touchHide = window.setTimeout(() => {
+        visible = false;
+        hovering = false;
+        cursor!.classList.remove("is-visible", "is-hovering", "is-tap");
+      }, 450);
+    };
+
     window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: true });
+    window.addEventListener("touchend", onTouchEnd, { passive: true });
+    window.addEventListener("touchcancel", onTouchEnd, { passive: true });
     document.documentElement.addEventListener("mouseleave", onLeave);
     window.addEventListener("blur", onLeave);
 
     return () => {
       if (frame) cancelAnimationFrame(frame);
       document.body.classList.remove("has-custom-cursor");
+      window.clearTimeout(touchHide);
       window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("touchend", onTouchEnd);
+      window.removeEventListener("touchcancel", onTouchEnd);
       document.documentElement.removeEventListener("mouseleave", onLeave);
       window.removeEventListener("blur", onLeave);
     };

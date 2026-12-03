@@ -194,11 +194,21 @@ export default function HeroLoop() {
       gl.bindVertexArray(null);
     };
 
+    // Touch screens have no hover: the loop sways by itself, leans with scroll, and follows a finger.
+    const coarse = window.matchMedia("(pointer: coarse)").matches;
+    let touching = false;
+    let fingerIdle = 0;
+
     const frame = (now: number) => {
       raf = 0;
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
       last = now;
       if (!reduce) t += dt;
+      if (coarse && !reduce && !touching) {
+        const lean = Math.max(-1, Math.min(1, window.scrollY / 600));
+        mouse.tx = Math.sin(t * 0.55) * 0.6;
+        mouse.ty = Math.cos(t * 0.4) * 0.35 - lean * 0.6;
+      }
       const k = 1 - Math.exp(-dt * 4);
       mouse.x += (mouse.tx - mouse.x) * k;
       mouse.y += (mouse.ty - mouse.y) * k;
@@ -225,6 +235,24 @@ export default function HeroLoop() {
       mouse.ty = 0;
       wake();
     };
+    const onTouch = (e: TouchEvent) => {
+      const f = e.touches[0];
+      if (!f || reduce) return;
+      const r = host.getBoundingClientRect();
+      if (f.clientY < r.top || f.clientY > r.bottom) return;
+      touching = true;
+      window.clearTimeout(fingerIdle);
+      mouse.tx = Math.max(-1, Math.min(1, ((f.clientX - r.left) / r.width) * 2 - 1)) * 1.4;
+      mouse.ty = -(((f.clientY - r.top) / r.height) * 2 - 1) * 1.1;
+      wake();
+    };
+    const onTouchEnd = () => {
+      window.clearTimeout(fingerIdle);
+      fingerIdle = window.setTimeout(() => {
+        touching = false;
+        wake();
+      }, 900);
+    };
 
     const ro = new ResizeObserver(resize);
     ro.observe(host);
@@ -236,6 +264,10 @@ export default function HeroLoop() {
     document.addEventListener("visibilitychange", wake);
     host.addEventListener("pointermove", onMove);
     host.addEventListener("pointerleave", onLeave);
+    window.addEventListener("touchstart", onTouch, { passive: true });
+    window.addEventListener("touchmove", onTouch, { passive: true });
+    window.addEventListener("touchend", onTouchEnd, { passive: true });
+    window.addEventListener("touchcancel", onTouchEnd, { passive: true });
     resize();
     wake();
 
@@ -246,6 +278,11 @@ export default function HeroLoop() {
       document.removeEventListener("visibilitychange", wake);
       host.removeEventListener("pointermove", onMove);
       host.removeEventListener("pointerleave", onLeave);
+      window.clearTimeout(fingerIdle);
+      window.removeEventListener("touchstart", onTouch);
+      window.removeEventListener("touchmove", onTouch);
+      window.removeEventListener("touchend", onTouchEnd);
+      window.removeEventListener("touchcancel", onTouchEnd);
       gl.deleteBuffer(buffer);
       gl.deleteVertexArray(vao);
       gl.deleteProgram(program);
