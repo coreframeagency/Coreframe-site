@@ -4,9 +4,10 @@ import { ContactCard } from "@/components/contact";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: "Contact — Start a Custom System or Website Project",
   description:
-    "Start a project with COREFRAME. We map, design, build, and operate digital systems for modern businesses.",
+    "Talk to COREFRAME about a custom system, web app or website. Email coreframeagency@gmail.com or DM @coreframe.agency on Instagram. Replies within 24 hours.",
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {

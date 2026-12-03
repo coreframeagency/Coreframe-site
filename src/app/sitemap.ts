@@ -20,13 +20,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: "https://coreframe.agency/systems",
       lastModified,
       changeFrequency: "monthly",
-      priority: 0.8,
+      priority: 0.9,
     },
     {
       url: "https://coreframe.agency/contact",
       lastModified,
       changeFrequency: "monthly",
-      priority: 0.7,
+      priority: 0.8,
+    },
+    {
+      url: "https://coreframe.agency/start",
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.6,
     },
   ];
 }

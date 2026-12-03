@@ -5222,3 +5222,11 @@ a.proof-wall__name:hover {
     font-size: 1.25rem;
   }
 }
+
+.footer-bar__about {
+  max-width: 40ch;
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: rgba(245, 243, 235, 0.5);
+}

@@ -7,7 +7,9 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Start a Project",
-  description: "Submit a project brief to COREFRAME. We map, design, build, and operate digital systems.",
+  description:
+    "Send COREFRAME a project brief for a custom system, web app, portal or website.",
+  alternates: { canonical: "/start" },
 };
 
 export default function StartPage() {

@@ -5,9 +5,10 @@ import { getPublishedWork } from "@/lib/work";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Work",
+  title: "Work — Custom Systems We Have Built",
   description:
-    "Selected systems built by COREFRAME — education platforms, recruitment platforms, logistics systems, e-commerce, and web applications.",
+    "Custom systems built by COREFRAME: recruitment platforms, education platforms, logistics and cargo systems, call desk and inventory tools, e-commerce and websites.",
+  alternates: { canonical: "/work" },
 };
 
 export default async function WorkPage() {

@@ -80,7 +80,8 @@ export function SystemsShowcase() {
           You run the business. We ship the system<span className="why__dot">.</span>
         </h1>
         <p className="systems-v2__sub">
-          Portals, payments, dashboards, automations — built front to back, live in weeks.
+          Custom systems for your business — portals, payments, dashboards and automations, built front to
+          back and live in weeks.
         </p>
       </header>
 

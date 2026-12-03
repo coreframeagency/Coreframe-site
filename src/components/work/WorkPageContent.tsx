@@ -24,7 +24,7 @@ function shortLine(text: string) {
 
 /**
  * Draws an on-brand tile for each project (no screenshots to host or load).
- * Core Black field, grid dots, lime category, Tanod name closed by a lime period.
+ * Core Black field, grid dots, lime category, Tanod monogram closed by a lime period.
  */
 function drawTile(project: Project): string {
   const canvas = document.createElement("canvas");
@@ -48,19 +48,19 @@ function drawTile(project: Project): string {
   ctx.font = "500 20px Inter, sans-serif";
   ctx.fillText(project.tag.toUpperCase(), 48, 80);
 
-  const name = project.name;
-  let size = 72;
-  ctx.font = `${size}px Tanod, Inter, sans-serif`;
-  while (size > 28 && ctx.measureText(`${name}.`).width > TILE - 96) {
-    size -= 2;
-    ctx.font = `${size}px Tanod, Inter, sans-serif`;
-  }
-  const nameWidth = ctx.measureText(name).width;
-  const y = TILE / 2 + size * 0.35;
+  // Monogram instead of the name — the name already shows beside the tile.
+  const base = project.name.replace(/\.(com|live|online|lk|net|org|agency)$/i, "");
+  const words = base.split(/[\s-]+/).filter(Boolean);
+  const mark =
+    words.length > 1
+      ? (words[0][0] + words[1][0]).toUpperCase()
+      : base.charAt(0).toUpperCase() + base.charAt(1).toLowerCase();
+  ctx.font = "200px Tanod, Inter, sans-serif";
+  const markWidth = ctx.measureText(mark).width;
   ctx.fillStyle = "#F5F3EB";
-  ctx.fillText(name, 48, y);
+  ctx.fillText(mark, 48, TILE / 2 + 72);
   ctx.fillStyle = "#A6FF00";
-  ctx.fillText(".", 48 + nameWidth, y);
+  ctx.fillText(".", 48 + markWidth, TILE / 2 + 72);
 
   ctx.fillStyle = "rgba(245, 243, 235, 0.5)";
   ctx.font = "400 20px Inter, sans-serif";
