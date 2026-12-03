@@ -2,237 +2,199 @@
 
 import { FormEvent, useState } from "react";
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
-import { ProjectQualifier } from "./ProjectQualifier";
-import { ContactIntakeShort } from "./ContactIntakeShort";
-const WHATSAPP_NUMBER = "94XXXXXXXXX"; // Replace with real WhatsApp number
-const FORMSPREE_ENDPOINT = "https://formspree.io/f/mlgvobzg";
+import { SOCIAL_LINKS } from "@/lib/social-links";
 
-const SERVICE_OPTIONS = [
-  { value: "", label: "Select a service..." },
-  { value: "New website or platform", label: "New website or platform" },
-  { value: "E-commerce system", label: "E-commerce system" },
-  { value: "AI integration", label: "AI integration" },
-  { value: "Brand & web system", label: "Brand & web system" },
-  { value: "Custom development", label: "Custom development" },
-  { value: "Something else", label: "Something else" },
-] as const;
+const EMAIL = "coreframeagency@gmail.com";
+const instagram = SOCIAL_LINKS.find((l) => l.label === "INSTAGRAM")?.href ?? "https://instagram.com/coreframe.agency";
+const facebook = SOCIAL_LINKS.find((l) => l.label === "FACEBOOK")?.href;
 
-const CONTACT_DETAILS = [
-  { label: "EMAIL", value: "coreframeagency@gmail.com" },
-  { label: "BASED IN", value: "Colombo, Sri Lanka" },
-  { label: "RESPONSE TIME", value: "Within 24 hours" },
-] as const;
+const TILES = [
+  {
+    id: "email",
+    label: "Email",
+    value: EMAIL,
+    note: "Best for briefs, files and quotes",
+    href: `mailto:${EMAIL}`,
+    external: false,
+    primary: true,
+  },
+  {
+    id: "instagram",
+    label: "Instagram",
+    value: "@coreframe.agency",
+    note: "DM us — we reply the same day",
+    href: instagram,
+    external: true,
+    primary: true,
+  },
+  ...(facebook
+    ? [
+        {
+          id: "facebook",
+          label: "Facebook",
+          value: "coreframe.agency",
+          note: "Message the page",
+          href: facebook,
+          external: true,
+          primary: false,
+        },
+      ]
+    : []),
+];
 
-type FormStatus = "idle" | "loading" | "success";
+const NEEDS = ["Website", "Web app / portal", "E-commerce", "Internal tool", "Something else"] as const;
 
-function buildWhatsAppUrl(name: string, service: string, message: string) {
-  const text = `Hi COREFRAME, I'm ${name}. I'm looking for ${service}. ${message}`;
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
-}
+type Status = "idle" | "sending" | "sent" | "error";
 
 export function ContactCard() {
-  const [status, setStatus] = useState<FormStatus>("idle");
   const [name, setName] = useState("");
-  const [service, setService] = useState("");
+  const [email, setEmail] = useState("");
+  const [need, setNeed] = useState<string>("");
   const [message, setMessage] = useState("");
-  const [nameInvalid, setNameInvalid] = useState(false);
-  const [messageInvalid, setMessageInvalid] = useState(false);
-  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [status, setStatus] = useState<Status>("idle");
+  const [touched, setTouched] = useState(false);
 
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+  const valid = name.trim() && emailOk && message.trim();
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (status === "loading") return;
-
-    const trimmedName = name.trim();
-    const trimmedMessage = message.trim();
-    const isNameEmpty = !trimmedName;
-    const isMessageEmpty = !trimmedMessage;
-
-    setNameInvalid(isNameEmpty);
-    setMessageInvalid(isMessageEmpty);
-    setSubmitError(null);
-
-    if (isNameEmpty || isMessageEmpty) return;
-
-    setStatus("loading");
-
+    setTouched(true);
+    if (!valid || status === "sending") return;
+    setStatus("sending");
     try {
-      const response = await fetch(FORMSPREE_ENDPOINT, {
+      const response = await fetch("/api/start", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: trimmedName,
-          service,
-          message: trimmedMessage,
+          name: name.trim(),
+          email: email.trim(),
+          projectType: need || "Not sure yet",
+          problem: message.trim(),
+          timeline: "Flexible",
+          budget: "Not specified",
+          referral: "Contact page",
         }),
       });
-
-      if (response.ok) {
-        setStatus("success");
-      } else {
-        setStatus("idle");
-        setSubmitError("Something went wrong. Please try WhatsApp instead.");
-      }
+      setStatus(response.ok ? "sent" : "error");
     } catch {
-      setStatus("idle");
-      setSubmitError("Something went wrong. Please try WhatsApp instead.");
+      setStatus("error");
     }
-  };
-
-  const handleWhatsApp = () => {
-    const trimmedName = name.trim() || "there";
-    const trimmedService = service || "your services";
-    const trimmedMessage = message.trim() || "I'd like to discuss a project.";
-    const url = buildWhatsAppUrl(trimmedName, trimmedService, trimmedMessage);
-    window.open(url, "_blank", "noopener,noreferrer");
-  };
+  }
 
   return (
-    <div className="contact-page">
-      <div className="contact-page__inner">
-        <header className="contact-page__intro">
-          <h1 className="contact-page__title">Start a conversation.</h1>
-          <p className="contact-page__subtitle">
-            Tell us what you need. We&apos;ll take it from there.
-          </p>
+    <div className="contact-v2">
+      <div className="container">
+        <header className="contact-v2__head">
+          <p className="work-label">Contact</p>
+          <h1 className="contact-v2__title">
+            Pick a channel. We&apos;ll take it from there<span className="why__dot">.</span>
+          </h1>
         </header>
 
-        <RevealOnScroll className="project-qualifier-wrap">
-          <ProjectQualifier />
+        <RevealOnScroll stagger className="contact-tiles">
+          {TILES.map((tile) => (
+            <a
+              key={tile.id}
+              href={tile.href}
+              className={`contact-tile ${tile.primary ? "contact-tile--primary" : ""}`}
+              data-cursor="hover"
+              {...(tile.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            >
+              <span className="contact-tile__label">{tile.label}</span>
+              <span className="contact-tile__value">{tile.value}</span>
+              <span className="contact-tile__note">{tile.note}</span>
+              <span className="contact-tile__arrow" aria-hidden="true">
+                ↗
+              </span>
+            </a>
+          ))}
         </RevealOnScroll>
 
-        <RevealOnScroll>
-          <ContactIntakeShort />
-        </RevealOnScroll>
+        <section className="brief" aria-labelledby="brief-title">
+          <div className="brief__intro">
+            <h2 id="brief-title" className="brief__title">
+              Or send a short brief<span className="why__dot">.</span>
+            </h2>
+            <p className="brief__sub">Three lines is enough. We reply within 24 hours.</p>
+          </div>
 
-        <div id="contact-form-card">
-        <RevealOnScroll className="contact-card">
-          {status === "success" ? (
-            <div className="contact-card__success" aria-live="polite">
-              <span className="contact-card__success-check" aria-hidden="true">
+          {status === "sent" ? (
+            <div className="brief__done" role="status">
+              <span className="brief__check" aria-hidden="true">
                 ✓
               </span>
-              <h2 className="contact-card__success-heading">Message received.</h2>
-              <p className="contact-card__success-subline">
-                We&apos;ll be in touch within 24 hours.
-              </p>
+              <p>Brief received. We&apos;ll be in touch within 24 hours.</p>
             </div>
           ) : (
-            <form className="contact-card__form" onSubmit={handleSubmit} noValidate>
-              <div className="contact-card__field">
-                <label htmlFor="contact-name" className="contact-card__label">
-                  YOUR NAME
+            <form className="brief__form" onSubmit={handleSubmit} noValidate>
+              <div className="brief__row">
+                <label className="brief__field">
+                  <span>Name</span>
+                  <input
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    autoComplete="name"
+                    aria-invalid={touched && !name.trim()}
+                  />
                 </label>
-                <input
-                  id="contact-name"
-                  name="name"
-                  type="text"
-                  autoComplete="name"
-                  value={name}
-                  onChange={(event) => {
-                    setName(event.target.value);
-                    setNameInvalid(false);
-                    setSubmitError(null);
-                  }}
-                  className="contact-card__input"
-                  style={nameInvalid ? { borderColor: "#FF6B6B" } : undefined}
-                />
+                <label className="brief__field">
+                  <span>Email</span>
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    autoComplete="email"
+                    aria-invalid={touched && !emailOk}
+                  />
+                </label>
               </div>
 
-              <div className="contact-card__field">
-                <label htmlFor="contact-service" className="contact-card__label">
-                  WHAT DO YOU NEED?
-                </label>
-                <select
-                  id="contact-service"
-                  name="service"
-                  value={service}
-                  onChange={(event) => setService(event.target.value)}
-                  className="contact-card__select"
-                >
-                  {SERVICE_OPTIONS.map((option) => (
-                    <option
-                      key={option.value || "placeholder"}
-                      value={option.value}
-                      disabled={option.value === ""}
+              <fieldset className="brief__needs">
+                <legend>What do you need?</legend>
+                <div className="brief__chips">
+                  {NEEDS.map((item) => (
+                    <button
+                      key={item}
+                      type="button"
+                      className="brief__chip"
+                      aria-pressed={need === item}
+                      onClick={() => setNeed(need === item ? "" : item)}
                     >
-                      {option.label}
-                    </option>
+                      {item}
+                    </button>
                   ))}
-                </select>
-              </div>
+                </div>
+              </fieldset>
 
-              <div className="contact-card__field contact-card__field--message">
-                <label htmlFor="contact-message" className="contact-card__label">
-                  YOUR MESSAGE
-                </label>
+              <label className="brief__field">
+                <span>What are you trying to solve?</span>
                 <textarea
-                  id="contact-message"
-                  name="message"
-                  placeholder="What are you trying to solve?"
+                  rows={4}
                   value={message}
-                  onChange={(event) => {
-                    setMessage(event.target.value);
-                    setMessageInvalid(false);
-                    setSubmitError(null);
-                  }}
-                  className="contact-card__textarea"
-                  style={messageInvalid ? { borderColor: "#FF6B6B" } : undefined}
+                  onChange={(e) => setMessage(e.target.value)}
+                  aria-invalid={touched && !message.trim()}
                 />
+              </label>
+
+              <div className="brief__actions">
+                <button type="submit" className="brief__submit" disabled={status === "sending"}>
+                  {status === "sending" ? "Sending…" : "Send brief →"}
+                </button>
+                {touched && !valid ? (
+                  <p className="brief__error" role="alert">
+                    Add your name, a valid email and a line about the project.
+                  </p>
+                ) : null}
+                {status === "error" ? (
+                  <p className="brief__error" role="alert">
+                    That didn&apos;t send. Email us at {EMAIL} instead.
+                  </p>
+                ) : null}
               </div>
-
-              <button
-                type="submit"
-                className="contact-card__submit"
-                disabled={status === "loading"}
-              >
-                {status === "loading" ? "SENDING..." : "SEND MESSAGE →"}
-              </button>
-
-              {submitError && (
-                <p
-                  role="alert"
-                  style={{
-                    fontFamily: "var(--font-body)",
-                    fontSize: "0.8rem",
-                    color: "#FF6B6B",
-                    marginTop: "12px",
-                  }}
-                >
-                  {submitError}
-                </p>
-              )}
-
-              <div className="contact-card__divider" aria-hidden="true">
-                <span className="contact-card__divider-line" />
-                <span className="contact-card__divider-text">or</span>
-                <span className="contact-card__divider-line" />
-              </div>
-
-              {/* Replace with real WhatsApp number */}
-              <button
-                type="button"
-                className="contact-card__whatsapp"
-                onClick={handleWhatsApp}
-              >
-                CONTINUE ON WHATSAPP →
-              </button>
             </form>
           )}
-        </RevealOnScroll>
-        </div>
-
-        <div className="contact-page__details">
-          {CONTACT_DETAILS.map((detail) => (
-            <div key={detail.label} className="contact-page__detail">
-              <p className="contact-page__detail-label">{detail.label}</p>
-              <p className="contact-page__detail-value">{detail.value}</p>
-            </div>
-          ))}
-        </div>
+        </section>
       </div>
     </div>
   );

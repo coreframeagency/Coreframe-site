@@ -429,7 +429,7 @@ const InfiniteMenu = ({
         state.tilePx = rounded;
         root.style.setProperty('--infinite-menu-tile', `${rounded}px`);
       }
-      const mode = state.width / 2 - radius < 120 ? 'stacked' : 'side';
+      const mode = state.width / 2 - radius < 300 ? 'stacked' : 'side';
       if (mode !== state.layout) {
         state.layout = mode;
         setLayout(mode);
