@@ -4,9 +4,10 @@ import { SystemsPageContent } from "@/components/systems";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Systems",
+  title: "Custom System Development — Portals, Payments, Dashboards",
   description:
-    "How COREFRAME approaches systems thinking, strategy, and design. Explore our method and tools.",
+    "Need a custom system? COREFRAME builds client portals, payments, live dashboards, inventory, bookings, invoicing, CRMs and automations — full-stack, live in weeks.",
+  alternates: { canonical: "/systems" },
 };
 
 export default function SystemsPage() {

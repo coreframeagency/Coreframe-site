@@ -177,13 +177,19 @@ export function Hero() {
       <HeroLoop />
       <RevealOnScroll className="hero__content">
         <h1 className="hero__headline">
+          {/* Full headline for search engines and screen readers; the typed version is decorative. */}
+          <span className="sr-only">
+            Your business runs on outdated infrastructure. COREFRAME builds custom systems that fix that.
+          </span>
           <span
+            aria-hidden="true"
             className="hero__headline-static"
             style={{ display: "block", color: "#F5F3EB" }}
           >
             {HEADLINE_STATIC}
           </span>
           <span
+            aria-hidden="true"
             className="hero__headline-typed"
             style={{ display: "block", color: "#A6FF00" }}
           >
@@ -201,7 +207,7 @@ export function Hero() {
         </h1>
 
         <div className="hero__subline-group">
-          <p className="hero__subline" style={{ color: "#A6FF00" }}>
+          <p className="hero__subline" style={{ color: "#A6FF00" }} aria-hidden="true">
             <span>{typedSubline}</span>
             <span
               className={`inline-block ${sublineCursorClass}`}

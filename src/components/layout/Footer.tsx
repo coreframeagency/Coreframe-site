@@ -38,6 +38,9 @@ export async function Footer() {
             <p className="text-tagline">
               SYSTEMS <span className="slash">/</span> STRATEGY <span className="slash">/</span> DESIGN
             </p>
+            <p className="footer-bar__about">
+              Custom software, web apps and websites — built in Sri Lanka for clients worldwide.
+            </p>
           </div>
 
           <nav className="footer-pills" aria-label="Contact and social">

@@ -7,9 +7,10 @@ import { ProofWall } from "@/components/home/ProofWall";
 import { ComparisonTable } from "@/components/home/ComparisonTable";
 
 export const metadata: Metadata = {
-  title: "Home",
+  title: { absolute: "COREFRAME — Custom Software & Web Development Agency in Sri Lanka" },
   description:
-    "COREFRAME builds the digital infrastructure behind modern businesses. Systems, strategy, and design as one.",
+    "Custom systems for businesses that have outgrown spreadsheets: web apps, client portals, e-commerce, internal tools and websites. Built and operated by COREFRAME, Sri Lanka.",
+  alternates: { canonical: "/" },
 };
 
 export default function HomePage() {

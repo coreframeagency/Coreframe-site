@@ -117,7 +117,7 @@ export function CustomCursor() {
   }, []);
 
   return (
-    <div ref={cursorRef} className="custom-cursor hidden md:block" aria-hidden="true">
+    <div ref={cursorRef} className="custom-cursor" aria-hidden="true">
       <div className="custom-cursor__inner">
         <span className="custom-cursor__ring" />
         <span className="custom-cursor__dot" />
