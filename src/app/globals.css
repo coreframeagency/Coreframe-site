@@ -5230,3 +5230,45 @@ a.proof-wall__name:hover {
   line-height: 1.5;
   color: rgba(245, 243, 235, 0.5);
 }
+
+
+/* ─────────────────────────────────────────────
+   Mobile pass — touch cursor, short screens
+   ───────────────────────────────────────────── */
+
+/* Tap pulse for the touch ring */
+.custom-cursor.is-tap .custom-cursor__ring {
+  animation: cursor-tap 0.5s ease-out;
+}
+
+@keyframes cursor-tap {
+  0% {
+    transform: scale(0.6);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+@media (pointer: coarse) {
+  .custom-cursor__label {
+    display: none;
+  }
+}
+
+/* Landscape phones: keep the headline clear of the nav and let the hero grow */
+@media (max-height: 520px) {
+  .hero {
+    padding: calc(var(--nav-height) + 32px) 0 72px;
+  }
+
+  .hero__headline {
+    font-size: 1.75rem;
+  }
+
+  .hero__cta {
+    margin-top: 24px;
+  }
+}
