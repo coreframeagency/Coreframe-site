@@ -5,6 +5,7 @@ import InfiniteMenu from "@/components/bits/InfiniteMenu";
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 import { WorkHeader } from "./WorkHeader";
 import { ProjectModal } from "./ProjectModal";
+import { AppsSection } from "./AppsSection";
 import type { Project } from "./projects";
 
 interface WorkPageContentProps {
@@ -143,6 +144,8 @@ export function WorkPageContent({ projects }: WorkPageContentProps) {
       </section>
 
       <div className="container">
+        <AppsSection />
+
         <RevealOnScroll>
           <p className="work-label work-index__label">All projects</p>
         </RevealOnScroll>

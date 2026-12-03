@@ -4112,3 +4112,53 @@ h6 {
   .work-menu__hint-desk { display: none; }
   .work-menu__hint-mob { display: inline; }
 }
+
+/* Work page — COREFRAME Apps */
+.apps-section {
+  margin-top: 96px;
+}
+
+.apps-section__title {
+  margin: 0 0 32px;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--cf-warm-white);
+}
+
+.apps-section__dot {
+  color: var(--cf-lime);
+}
+
+.apps-grid {
+  display: grid;
+  gap: 24px;
+}
+
+.apps-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.apps-points li {
+  padding: 8px 16px;
+  border: 0.5px solid rgba(245, 243, 235, 0.16);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  color: rgba(245, 243, 235, 0.8);
+}
+
+@media (max-width: 768px) {
+  .apps-section {
+    margin-top: 64px;
+  }
+
+  .apps-grid .featured-tile {
+    height: 480px;
+  }
+}

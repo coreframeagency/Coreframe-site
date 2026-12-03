@@ -131,6 +131,69 @@ export const PROJECTS: Project[] = [
     },
   },
   {
+    id: "janath-cargo",
+    name: "Janath Cargo",
+    url: null,
+    category: "Logistics",
+    tag: "LOGISTICS SYSTEM",
+    year: "2026",
+    headline:
+      "A full management system for a door-to-door cargo company shipping from Israel to Sri Lanka and the Philippines.",
+    problem:
+      "Bookings, shipment status and customer updates ran through phone calls and chat threads, with no single record for the owner, staff or customer.",
+    built:
+      "Public website with client sign-up, then a management system with separate owner, staff and customer portals, route selection per shipment, and shipment tracking.",
+    result:
+      "Phase 1 — website and client sign-up — is in build. The full management system follows.",
+    status: "in-development",
+  },
+  {
+    id: "watercenter",
+    name: "watercenter.live",
+    url: "https://watercenter.live",
+    category: "Operations System",
+    tag: "CALL DESK / INVENTORY",
+    year: "2026",
+    headline:
+      "A call desk tool with a full inventory system for a water pump business — every call, product and quotation in one place.",
+    problem:
+      "Calls, stock and quotations lived in separate places across branches, so agents had to hunt for product details while the customer waited on the line.",
+    built:
+      "Call desk for logging and handling enquiries, full inventory with product brochures, quotation builder, and branch records for Colombo and Kurunegala.",
+    result:
+      "Agents answer, check stock and quote from one system, across every branch.",
+  },
+  {
+    id: "epicceylon",
+    name: "epicceylon.live",
+    url: "https://epicceylon.live",
+    category: "Recruitment",
+    tag: "RECRUITMENT / JAPAN",
+    year: "2026",
+    headline:
+      "Web presence for a sending organisation that trains and places Sri Lankan workers with Japanese employers under the SSW programme.",
+    problem:
+      "Japanese companies and support organisations needed a clear, credible point of contact before taking a first meeting.",
+    built:
+      "Website covering the organisation, its training-to-placement process and the fields it places workers in, built to work alongside ajplink.com.",
+    result:
+      "A credible first stop for Japanese partners, linked to the recruitment platform behind it.",
+  },
+  {
+    id: "oak-and-stone",
+    name: "Oak and Stone",
+    url: null,
+    category: "Real Estate",
+    tag: "REAL ESTATE / CONTRACTOR",
+    year: "2026",
+    headline: "Web presence for a real estate contractor — projects, services and enquiries as one system.",
+    problem:
+      "The business needed a professional presence that shows completed work and turns visitors into enquiries.",
+    built:
+      "Website with project showcase, service pages and an enquiry flow.",
+    result: "A single place for clients to see the work and start a conversation.",
+  },
+  {
     id: "epiccampus",
     name: "epiccampus.live",
     url: "https://epiccampus.live",
@@ -226,21 +289,6 @@ export const PROJECTS: Project[] = [
       "A live platform serving students with measurable improvements in test preparation efficiency.",
   },
   {
-    id: "datacore",
-    name: "DataCore",
-    url: null,
-    category: "Internal Tooling",
-    tag: "SAAS / TOOLING",
-    year: "2024",
-    headline: "A data management web app built for operational clarity.",
-    problem:
-      "The client was managing critical business data across spreadsheets and disconnected tools. They needed a single system with structure.",
-    built:
-      "Custom web application with role-based access, data visualisation dashboards, and a clean admin interface.",
-    result:
-      "A centralised data system that replaced spreadsheet chaos with operational control.",
-  },
-  {
     id: "eduai",
     name: "EduAI",
     url: null,
@@ -254,53 +302,6 @@ export const PROJECTS: Project[] = [
       "Full education platform with AI content integration, student dashboards, progress tracking, and admin controls.",
     result:
       "A scalable education system ready for growth with AI at its core.",
-  },
-  {
-    id: "meditrack",
-    name: "MediTrack",
-    url: null,
-    category: "Healthcare",
-    tag: "HEALTHCARE / SAAS",
-    year: "2025",
-    headline: "A patient management system built for private clinics.",
-    problem:
-      "A private healthcare clinic was managing appointments, patient records, and billing across paper files and spreadsheets. Data was scattered, errors were frequent, and staff time was wasted.",
-    built:
-      "Custom web-based patient management system with appointment scheduling, digital patient records, billing management, and a clean staff dashboard.",
-    result:
-      "A centralised clinic system that reduced administrative time and eliminated paper-based errors.",
-  },
-  {
-    id: "estateos",
-    name: "EstateOS",
-    url: null,
-    category: "Real Estate",
-    tag: "REAL ESTATE / WEB",
-    year: "2025",
-    headline:
-      "A property listing and lead management platform for a real estate firm.",
-    problem:
-      "The client had no digital presence and was managing property listings and client leads manually over WhatsApp and phone calls.",
-    built:
-      "Full property listing website with search and filter, enquiry management system, agent dashboard, and automated lead capture.",
-    result:
-      "A professional digital platform that replaced manual processes and started generating inbound leads from day one.",
-  },
-  {
-    id: "logiflow",
-    name: "LogiFlow",
-    url: null,
-    category: "Logistics",
-    tag: "LOGISTICS / TOOLING",
-    year: "2025",
-    headline:
-      "An internal operations dashboard for a logistics and delivery company.",
-    problem:
-      "A growing delivery company had no system to track orders, drivers, or delivery status in real time. Operations were managed over phone calls and WhatsApp groups.",
-    built:
-      "Internal operations dashboard with real-time order tracking, driver assignment, delivery status updates, and a reporting module.",
-    result:
-      "A live operations system that gave the business full visibility and reduced delivery coordination time significantly.",
   },
 ];
 
