@@ -2375,8 +2375,10 @@ h6 {
 
 .site-footer__availability {
   margin-bottom: 24px;
+  align-items: flex-start;
   padding-top: 24px;
   border-top: 0.5px solid #1f1f1f;
+  text-align: left;
 }
 
 .site-footer__availability-row {
@@ -4160,5 +4162,134 @@ h6 {
 
   .apps-grid .featured-tile {
     height: 480px;
+  }
+}
+
+/* What clients say — refreshed */
+.proof-wall__title {
+  margin: 0 0 48px;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--cf-warm-white);
+}
+
+.proof-wall__dot {
+  color: var(--cf-lime);
+}
+
+.proof-wall__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 24px;
+}
+
+.proof-wall__card {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  margin: 0;
+  padding: 32px;
+  background: #111111;
+  border: 0.5px solid #1f1f1f;
+  border-radius: 8px;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.proof-wall__card:hover {
+  border-color: rgba(166, 255, 0, 0.4);
+  transform: translateY(-4px);
+}
+
+.proof-wall__logo {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  height: 48px;
+}
+
+.proof-wall__logo img {
+  width: auto;
+  max-width: 128px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.proof-wall__logo span {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0.5px solid #2a2a2a;
+  border-radius: 8px;
+  background: #161616;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--cf-lime);
+}
+
+.proof-wall__quote {
+  flex: 1;
+  margin: 0;
+}
+
+.proof-wall__quote p {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  font-style: normal;
+  line-height: 1.6;
+  color: rgba(245, 243, 235, 0.55);
+}
+
+.proof-wall__quote p::before {
+  content: "\201C";
+  display: block;
+  height: 32px;
+  font-family: var(--font-display);
+  font-size: 3rem;
+  line-height: 1;
+  color: var(--cf-lime);
+}
+
+.proof-wall__highlight {
+  color: var(--cf-warm-white);
+}
+
+.proof-wall__client {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+  padding-top: 24px;
+  border-top: 0.5px solid #1f1f1f;
+  text-align: left;
+}
+
+.proof-wall__name {
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--cf-warm-white);
+  text-decoration: none;
+}
+
+a.proof-wall__name:hover {
+  color: var(--cf-lime);
+}
+
+.proof-wall__role {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(245, 243, 235, 0.4);
+}
+
+@media (max-width: 768px) {
+  .proof-wall__card {
+    padding: 24px;
   }
 }
