@@ -1,65 +1,48 @@
+import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
+
 const ROWS = [
-  {
-    feature: "Custom system architecture",
-    template: "Template-based",
-    coreframe: "Built from scratch",
-  },
-  {
-    feature: "Full-stack build",
-    template: "Frontend only",
-    coreframe: "Front to back",
-  },
-  {
-    feature: "Ongoing operation",
-    template: "Handoff and gone",
-    coreframe: "Partnership model",
-  },
-  {
-    feature: "Systems thinking first",
-    template: "Design-first",
-    coreframe: "Systems-first",
-  },
-  {
-    feature: "Structured payment",
-    template: "Full upfront",
-    coreframe: "40 / 35 / 25",
-  },
+  { feature: "Architecture", them: "Template-based", us: "Built from scratch" },
+  { feature: "Scope", them: "Frontend only", us: "Front to back" },
+  { feature: "After launch", them: "Handoff and gone", us: "We operate it with you" },
+  { feature: "Starting point", them: "Design-first", us: "Systems-first" },
+  { feature: "Payment", them: "Full upfront", us: "40 / 35 / 25 by milestone" },
 ] as const;
 
 export function ComparisonTable() {
   return (
-    <section className="section comparison-section">
+    <section className="section why-section">
       <div className="container">
-        <p className="comparison__eyebrow">WHY COREFRAME.</p>
-        <table className="comparison-table">
-          <thead>
-            <tr>
-              <th className="comparison-table__th comparison-table__th--feature" />
-              <th className="comparison-table__th">Template agencies</th>
-              <th className="comparison-table__th comparison-table__th--coreframe">
-                coreframe.
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {ROWS.map((row, index) => (
-              <tr
-                key={row.feature}
-                className={index === ROWS.length - 1 ? "comparison-table__row--last" : ""}
-              >
-                <td className="comparison-table__feature">{row.feature}</td>
-                <td className="comparison-table__template">
-                  <span className="comparison-table__mark comparison-table__mark--no">✕</span>
-                  {row.template}
-                </td>
-                <td className="comparison-table__coreframe">
-                  <span className="comparison-table__mark comparison-table__mark--yes">✓</span>
-                  {row.coreframe}
-                </td>
-              </tr>
+        <RevealOnScroll>
+          <p className="work-label">Why COREFRAME</p>
+          <h2 className="why__title">
+            Most agencies hand off. We operate<span className="why__dot">.</span>
+          </h2>
+        </RevealOnScroll>
+
+        <RevealOnScroll className="why">
+          <div className="why__head" aria-hidden="true">
+            <span />
+            <span className="why__col why__col--them">Template agencies</span>
+            <span className="why__col why__col--us">
+              coreframe<span className="why__dot">.</span>
+            </span>
+          </div>
+          <dl className="why__rows">
+            {ROWS.map((row) => (
+              <div key={row.feature} className="why__row">
+                <dt className="why__feature">{row.feature}</dt>
+                <dd className="why__them">
+                  <span className="why__mark" aria-label="Template agencies:">✕</span>
+                  {row.them}
+                </dd>
+                <dd className="why__us">
+                  <span className="why__mark why__mark--yes" aria-label="COREFRAME:">✓</span>
+                  {row.us}
+                </dd>
+              </div>
             ))}
-          </tbody>
-        </table>
+          </dl>
+        </RevealOnScroll>
       </div>
     </section>
   );

@@ -14,7 +14,7 @@ const PROJECTS = [
   {
     name: "epicielts.live",
     category: "Education / AI",
-    year: "2024",
+    year: "2025",
     description: "An AI-integrated learning platform designed for real student outcomes.",
   },
   {

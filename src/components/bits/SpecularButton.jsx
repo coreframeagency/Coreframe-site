@@ -60,7 +60,7 @@ void main() {
   float position = loopPosition(p, uHalf, uRadius);
   float key = lobe(position, uSpot);
   float back = lobe(position, uSpot + 0.5);
-  float streak = key + back * 0.45;
+  float streak = key + back;
   float width = max(uThickness * uPx * mix(1.0, max(key, back), 0.6), 0.35);
   float band = smoothstep(-width - 0.6, -width + 0.6, d) * (1.0 - smoothstep(-0.6, 0.6, d));
   float hair = smoothstep(-uPx - 0.6, -uPx + 0.6, d) * (1.0 - smoothstep(-0.6, 0.6, d));

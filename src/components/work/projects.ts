@@ -194,6 +194,21 @@ export const PROJECTS: Project[] = [
     result: "A single place for clients to see the work and start a conversation.",
   },
   {
+    id: "emerald-key",
+    name: "Emerald Key",
+    url: null,
+    category: "Real Estate",
+    tag: "REAL ESTATE / BRAND",
+    year: "2026",
+    headline:
+      "Property listing pages and print-ready brochures for a real estate brand — every listing presented the same way, online and on paper.",
+    problem:
+      "Each property was presented differently, with no consistent page or brochure to send buyers.",
+    built:
+      "Listing page system for properties for sale, with matching PDF brochures generated from the same content.",
+    result: "One consistent format for every listing, ready to share with buyers in minutes.",
+  },
+  {
     id: "epiccampus",
     name: "epiccampus.live",
     url: "https://epiccampus.live",
@@ -231,7 +246,7 @@ export const PROJECTS: Project[] = [
     url: "https://raicurujp.com",
     category: "Logistics",
     tag: "LOGISTICS",
-    year: "2025",
+    year: "2026",
     headline:
       "Full design and build for a Japanese logistics company. Our first international client — brand, interface, and system delivered end to end.",
     problem:
@@ -278,7 +293,7 @@ export const PROJECTS: Project[] = [
     url: "https://epicielts.live",
     category: "Education / AI",
     tag: "EDUCATION / AI",
-    year: "2024",
+    year: "2025",
     headline:
       "An AI-integrated learning platform designed for real student outcomes.",
     problem:

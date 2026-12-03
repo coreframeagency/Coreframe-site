@@ -4,7 +4,6 @@ import { FeaturedWork } from "@/components/home/FeaturedWork";
 import { CoreframeMethod } from "@/components/home/CoreframeMethod";
 import { FooterCtaStrip } from "@/components/home/FooterCtaStrip";
 import { ProofWall } from "@/components/home/ProofWall";
-import { TechStack } from "@/components/home/TechStack";
 import { ComparisonTable } from "@/components/home/ComparisonTable";
 
 export const metadata: Metadata = {
@@ -19,7 +18,6 @@ export default function HomePage() {
       <Hero />
       <FeaturedWork />
       <ProofWall />
-      <TechStack />
       <ComparisonTable />
       <CoreframeMethod />
       <FooterCtaStrip />

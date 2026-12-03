@@ -69,6 +69,8 @@
   display: block;
   width: calc(100% + 48px);
   height: calc(100% + 48px);
+  max-width: none;
+  max-height: none;
   pointer-events: none;
 }
 
