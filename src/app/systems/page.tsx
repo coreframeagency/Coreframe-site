@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { SystemsPageContent } from "@/components/systems";
 
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "Custom System Development — Portals, Payments, Dashboards",
   description:

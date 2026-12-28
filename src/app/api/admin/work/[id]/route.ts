@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
+import { revalidateTag } from "next/cache";
 import { Prisma } from "@prisma/client";
 import { unauthorizedResponse, validateAdminRequest } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { parseWorkPayload, slugify } from "@/lib/work";
+import { WORK_TAG, parseWorkPayload, slugify } from "@/lib/work";
 
 type RouteContext = { params: Promise<{ id: string }> };
 
@@ -32,7 +32,7 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
         where: { id },
         data: { published: Boolean(body.published) },
       });
-      revalidatePath("/work");
+      revalidateTag(WORK_TAG);
       return NextResponse.json(item);
     }
 
@@ -52,7 +52,7 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
     }
 
     const item = await prisma.workItem.update({ where: { id }, data });
-    revalidatePath("/work");
+    revalidateTag(WORK_TAG);
     return NextResponse.json(item);
   } catch {
     return NextResponse.json({ error: "Failed to update work item" }, { status: 500 });
@@ -66,7 +66,7 @@ export async function DELETE(request: NextRequest, context: RouteContext) {
   try {
     const { id } = await context.params;
     await prisma.workItem.delete({ where: { id } });
-    revalidatePath("/work");
+    revalidateTag(WORK_TAG);
     return NextResponse.json({ ok: true });
   } catch {
     return NextResponse.json({ error: "Failed to delete work item" }, { status: 500 });

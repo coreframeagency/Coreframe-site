@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import type { AvailabilityStatus } from "@prisma/client";
-import { getSiteSettings } from "@/lib/site-settings";
+import { revalidateTag } from "next/cache";
+import { AVAILABILITY_TAG, getSiteSettings } from "@/lib/site-settings";
 import { unauthorizedResponse, validateAdminRequest } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
@@ -20,6 +21,7 @@ export async function PATCH(request: NextRequest) {
       update: { availability: body.availability ?? "OPEN" },
       create: { id: "singleton", availability: body.availability ?? "OPEN" },
     });
+    revalidateTag(AVAILABILITY_TAG);
     return NextResponse.json(settings);
   } catch {
     return NextResponse.json({ error: "Failed to update availability" }, { status: 500 });
