@@ -1,4 +1,5 @@
 import type { Prisma, WorkItem } from "@prisma/client";
+import { unstable_cache } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { PROJECTS, type BeforeAfter, type Project } from "@/components/work/projects";
 
@@ -20,13 +21,11 @@ export function workItemToProject(item: WorkItem): Project {
   };
 }
 
-/**
- * Published work in admin-defined order.
- * Falls back to the static list if the table is empty or the DB is unreachable,
- * so /work never renders blank.
- */
-export async function getPublishedWork(): Promise<Project[]> {
-  try {
+export const WORK_TAG = "work";
+
+// Errors are thrown, not returned, so a failed read is never cached.
+const readPublishedWork = unstable_cache(
+  async (): Promise<Project[]> => {
     const items = await prisma.workItem.findMany({
       where: { published: true },
       orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }],
@@ -34,6 +33,19 @@ export async function getPublishedWork(): Promise<Project[]> {
     const total = items.length ? items.length : await prisma.workItem.count();
     if (total === 0) return PROJECTS;
     return items.map(workItemToProject);
+  },
+  ["published-work"],
+  { tags: [WORK_TAG], revalidate: 3600 },
+);
+
+/**
+ * Published work in admin-defined order, cached until an admin edit.
+ * Falls back to the static list if the table is empty or the DB is unreachable,
+ * so /work never renders blank.
+ */
+export async function getPublishedWork(): Promise<Project[]> {
+  try {
+    return await readPublishedWork();
   } catch {
     return PROJECTS;
   }

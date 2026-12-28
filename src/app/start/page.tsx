@@ -3,8 +3,6 @@ import { Wordmark } from "@/components/brand/Wordmark";
 import { StartForm } from "@/components/start/StartForm";
 import "../admin/admin.css";
 
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "Start a Project",
   description:

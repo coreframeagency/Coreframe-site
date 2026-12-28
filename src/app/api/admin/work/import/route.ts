@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
+import { revalidateTag } from "next/cache";
 import { unauthorizedResponse, validateAdminRequest } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { WORK_TAG } from "@/lib/work";
 import { PROJECTS } from "@/components/work/projects";
 
 /**
@@ -41,7 +42,7 @@ export async function POST(request: NextRequest) {
       created++;
     }
 
-    revalidatePath("/work");
+    revalidateTag(WORK_TAG);
     return NextResponse.json({ ok: true, created });
   } catch {
     return NextResponse.json({ error: "Import failed" }, { status: 500 });

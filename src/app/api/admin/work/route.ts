@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
+import { revalidateTag } from "next/cache";
 import { unauthorizedResponse, validateAdminRequest } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { parseWorkPayload, slugify } from "@/lib/work";
+import { WORK_TAG, parseWorkPayload, slugify } from "@/lib/work";
 
 export async function GET(request: NextRequest) {
   const session = await validateAdminRequest(request);
@@ -35,7 +35,7 @@ export async function POST(request: NextRequest) {
       return tx.workItem.create({ data: { ...parsed.data, slug, sortOrder: 0 } });
     });
 
-    revalidatePath("/work");
+    revalidateTag(WORK_TAG);
     return NextResponse.json(item, { status: 201 });
   } catch {
     return NextResponse.json({ error: "Failed to create work item" }, { status: 500 });

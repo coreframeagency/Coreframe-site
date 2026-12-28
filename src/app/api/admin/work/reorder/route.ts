@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
+import { revalidateTag } from "next/cache";
 import { unauthorizedResponse, validateAdminRequest } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { WORK_TAG } from "@/lib/work";
 
 /** Body: { ids: string[] } — full list in the new display order. */
 export async function PUT(request: NextRequest) {
@@ -21,7 +22,7 @@ export async function PUT(request: NextRequest) {
       ),
     );
 
-    revalidatePath("/work");
+    revalidateTag(WORK_TAG);
     return NextResponse.json({ ok: true });
   } catch {
     return NextResponse.json({ error: "Failed to save order" }, { status: 500 });

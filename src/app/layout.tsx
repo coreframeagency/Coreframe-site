@@ -7,6 +7,9 @@ import { StickyCTA } from "@/components/ui/StickyCTA";
 import "./globals.css";
 import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, KEYWORDS, ORGANIZATION_JSON_LD, SITE_NAME, SITE_URL } from "@/lib/seo";
 
+// Backstop refresh for data read at render time (footer availability, work list).
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   title: { default: DEFAULT_TITLE, template: `%s | ${SITE_NAME}` },
   description: DEFAULT_DESCRIPTION,

@@ -1,7 +1,6 @@
 import { Wordmark } from "@/components/brand/Wordmark";
-import { getSiteSettings } from "@/lib/site-settings";
+import { getPublicAvailability } from "@/lib/site-settings";
 import { SOCIAL_LINKS } from "@/lib/social-links";
-import type { AvailabilityStatus } from "@prisma/client";
 
 const EMAIL = "coreframeagency@gmail.com";
 
@@ -13,13 +12,8 @@ const AVAILABILITY: Record<string, { label: string; tone: "open" | "limited" | "
 
 export async function Footer() {
   const year = new Date().getFullYear();
-  let settings = { availability: "OPEN" as AvailabilityStatus };
-  try {
-    settings = await getSiteSettings();
-  } catch {
-    // database not available during build
-  }
-  const status = AVAILABILITY[settings.availability] ?? AVAILABILITY.OPEN;
+  const availability = await getPublicAvailability();
+  const status = AVAILABILITY[availability] ?? AVAILABILITY.OPEN;
   const links = [
     ...SOCIAL_LINKS.filter((link) => !link.placeholder).map((link) => ({
       label: link.label.charAt(0) + link.label.slice(1).toLowerCase(),

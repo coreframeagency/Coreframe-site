@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { ContactCard } from "@/components/contact";
 
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "Contact — Start a Custom System or Website Project",
   description:
