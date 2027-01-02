@@ -16,6 +16,12 @@ type MenuItem = { image: string; title: string; description: string };
 
 const TILE = 512;
 
+const MONOGRAM_OVERRIDES: Record<string, string> = {
+  "epiccampus.live": "Ec",
+  "epicceylon.live": "Ey",
+  EpicIELTS: "Ei",
+};
+
 /** Short line for the menu overlay — first sentence of the headline, capped. */
 function shortLine(text: string) {
   const first = text.split(/(?<=\.)\s/)[0] ?? text;
@@ -51,10 +57,12 @@ function drawTile(project: Project): string {
   // Monogram instead of the name — the name already shows beside the tile.
   const base = project.name.replace(/\.(com|live|online|lk|net|org|agency)$/i, "");
   const words = base.split(/[\s-]+/).filter(Boolean);
+  // Distinct marks for names whose generated monogram would otherwise match another project.
   const mark =
-    words.length > 1
+    MONOGRAM_OVERRIDES[project.name] ??
+    (words.length > 1
       ? (words[0][0] + words[1][0]).toUpperCase()
-      : base.charAt(0).toUpperCase() + base.charAt(1).toLowerCase();
+      : base.charAt(0).toUpperCase() + base.charAt(1).toLowerCase());
   ctx.font = "200px Tanod, Inter, sans-serif";
   const markWidth = ctx.measureText(mark).width;
   ctx.fillStyle = "#F5F3EB";
@@ -125,8 +133,8 @@ export function WorkPageContent({ projects }: WorkPageContentProps) {
         {items.length > 0 && (
           <InfiniteMenu
             items={items}
-            count={120}
-            tileSize={0.66}
+            count={items.length}
+            tileSize={0.9}
             roundness={0.06}
             zoom={1.25}
             autoplay={4}

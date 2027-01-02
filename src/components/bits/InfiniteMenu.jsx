@@ -323,22 +323,29 @@ const InfiniteMenu = ({
       const items = Math.max(1, itemsRef.current.length);
       const usage = new Array(items).fill(0);
       state.assign = state.tiles.map(() => -1);
-      state.tiles.forEach((tile, i) => {
-        const near = state.tiles
-          .map((other, j) => [j === i ? -2 : dot(tile, other), j])
-          .sort((a, b) => b[0] - a[0])
-          .slice(0, 6)
-          .map(([, j]) => state.assign[j]);
-        let pick = -1;
-        for (let k = 0; k < items; k++) {
-          const candidate = (i + k) % items;
-          if (near.includes(candidate)) continue;
-          if (pick < 0 || usage[candidate] < usage[pick]) pick = candidate;
-        }
-        if (pick < 0) pick = i % items;
-        state.assign[i] = pick;
-        usage[pick] += 1;
-      });
+      if (s.count <= items) {
+        // One tile per item: every item appears once on the sphere, so no item repeats while spinning.
+        state.tiles.forEach((_, i) => {
+          state.assign[i] = i % items;
+        });
+      } else {
+        state.tiles.forEach((tile, i) => {
+          const near = state.tiles
+            .map((other, j) => [j === i ? -2 : dot(tile, other), j])
+            .sort((a, b) => b[0] - a[0])
+            .slice(0, 6)
+            .map(([, j]) => state.assign[j]);
+          let pick = -1;
+          for (let k = 0; k < items; k++) {
+            const candidate = (i + k) % items;
+            if (near.includes(candidate)) continue;
+            if (pick < 0 || usage[candidate] < usage[pick]) pick = candidate;
+          }
+          if (pick < 0) pick = i % items;
+          state.assign[i] = pick;
+          usage[pick] += 1;
+        });
+      }
       const data = new Float32Array(s.count * 4);
       state.tiles.forEach((tile, i) => data.set([tile[0], tile[1], tile[2], state.assign[i]], i * 4));
       gl.bindBuffer(gl.ARRAY_BUFFER, tileBuffer);
@@ -627,8 +634,8 @@ const InfiniteMenu = ({
       const s = settingsRef.current;
       const aspect = state.width / state.height;
       const f = 1 / Math.tan(FOV / 2);
-      const near = 0.05;
-      const far = 50;
+      const near = 0.5;
+      const far = 30;
       const projection = new Float32Array([
         f / aspect,
         0,
@@ -759,8 +766,11 @@ const InfiniteMenu = ({
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       state.width = Math.max(1, root.clientWidth);
       state.height = Math.max(1, root.clientHeight);
-      canvas.width = Math.round(state.width * dpr);
-      canvas.height = Math.round(state.height * dpr);
+      // Assigning canvas size clears the drawing buffer, so only touch it when the size really changed.
+      const pixelWidth = Math.round(state.width * dpr);
+      const pixelHeight = Math.round(state.height * dpr);
+      if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
+      if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
       render();
       wake();
     };

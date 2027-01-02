@@ -15,6 +15,15 @@ const APPS = [
     points: ["Student portal", "Courses and content", "Exams and marking", "Staff admin"],
     cta: { label: "Talk to us", href: "/contact" },
   },
+  {
+    id: "showtrove",
+    name: "Showtrove",
+    status: "In development",
+    headline:
+      "A desktop music and audiobook app that COREFRAME is building and will operate.",
+    points: ["Music library and queue", "Audiobook sections", "Background player", "Desktop app"],
+    cta: { label: "Talk to us", href: "/contact" },
+  },
 ] as const;
 
 export function AppsSection() {

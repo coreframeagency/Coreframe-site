@@ -4294,6 +4294,19 @@ a.proof-wall__name:hover {
   }
 }
 
+/* Work menu — a WebGL canvas under a backdrop-blurred nav flickers on phones; keep the canvas on its own layer and drop the blur on touch screens. */
+.work-menu .infinite-menu__canvas {
+  transform: translateZ(0);
+  isolation: isolate;
+}
+
+@media (pointer: coarse) {
+  .pill-nav__surface {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
 /* Work menu — long names never collide with the tile */
 .work-menu .infinite-menu__title,
 .work-menu .infinite-menu__description {
