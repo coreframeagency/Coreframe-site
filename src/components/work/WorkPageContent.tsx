@@ -134,7 +134,7 @@ export function WorkPageContent({ projects }: WorkPageContentProps) {
           <InfiniteMenu
             items={items}
             count={items.length}
-            tileSize={0.9}
+            tileSize={0.66}
             roundness={0.06}
             zoom={1.25}
             autoplay={4}
